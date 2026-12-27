@@ -12,3 +12,4 @@
 
 ## 0.1.1
 - Hash codes of TSIDs created close together are now spread. They crowded a few places of a set or map, which made large ones slow.
+- Web: `hashCode` is no longer 0 for every TSID, and `toBytes()` no longer throws.

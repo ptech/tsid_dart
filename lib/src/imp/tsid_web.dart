@@ -108,30 +108,9 @@ class Tsid implements tsid.Tsid {
   Uint8List toBytes() {
     final bytes = Uint8List(_tsidBytes);
 
-    bytes[0x0] =
-        (_number & BigInt.parse('0xFF00000000000000', radix: 16) >> 8 * 7)
-            .toInt();
-    bytes[0x1] =
-        (_number & BigInt.parse('0x00FF000000000000', radix: 16) >> 8 * 6)
-            .toInt();
-    bytes[0x2] =
-        (_number & BigInt.parse('0x0000FF0000000000', radix: 16) >> 8 * 5)
-            .toInt();
-    bytes[0x3] =
-        (_number & BigInt.parse('0x000000FF00000000', radix: 16) >> 8 * 4)
-            .toInt();
-    bytes[0x4] =
-        (_number & BigInt.parse('0x00000000FF000000', radix: 16) >> 8 * 3)
-            .toInt();
-    bytes[0x5] =
-        (_number & BigInt.parse('0x0000000000FF0000', radix: 16) >> 8 * 2)
-            .toInt();
-    bytes[0x6] =
-        (_number & BigInt.parse('0x000000000000FF00', radix: 16) >> 8 * 1)
-            .toInt();
-    bytes[0x7] =
-        (_number & BigInt.parse('0x00000000000000FF', radix: 16) >> 8 * 0)
-            .toInt();
+    for (var i = 0; i < _tsidBytes; i++) {
+      bytes[i] = (_number >> 8 * (_tsidBytes - 1 - i)).toUnsigned(8).toInt();
+    }
 
     return bytes;
   }
@@ -174,7 +153,7 @@ class Tsid implements tsid.Tsid {
   }
 
   @override
-  int get hashCode => ((_number ^ _number) >> 32).toInt();
+  int get hashCode => _number.hashCode;
 
   @override
   int compareTo(covariant Tsid that) {
