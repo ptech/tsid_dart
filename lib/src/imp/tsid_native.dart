@@ -154,7 +154,14 @@ class Tsid implements tsid.Tsid {
   }
 
   @override
-  int get hashCode => _number ^ _number >>> 32;
+  int get hashCode {
+    // A map uses the low bits, where TSIDs that one node makes together differ
+    // only by their counter. Each step can be undone for a number of 63 bits,
+    // as TSIDs have until 2089, so those never share a hash code. equatable
+    // sorts by the difference of two hash codes; 63 bits keep it in range.
+    final mixed = _number * 0x9E3779B97F4A7C15 & 0x7FFFFFFFFFFFFFFF;
+    return mixed ^ mixed >>> 32;
+  }
 
   @override
   int compareTo(covariant Tsid that) {
